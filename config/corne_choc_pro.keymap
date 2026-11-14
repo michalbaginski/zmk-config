@@ -36,13 +36,17 @@
     };
 };
 
-// SYSTEM layer: hold LWR and RSE together.
+// SYSTEM layer: hold LWR and RSE together. FKEYS layer: hold LWR and NUM together.
 / {
     conditional_layers {
         compatible = "zmk,conditional-layers";
         tri_layer {
             if-layers = <1 2>;
             then-layer = <3>;
+        };
+        fkeys_tri_layer {
+            if-layers = <1 4>;
+            then-layer = <5>;
         };
     };
 };
@@ -142,13 +146,20 @@
             >;
         };
 
-        extra_layer_3 {
-            display-name = "EXTRA 3";
+        fkeys_layer {
+            display-name = "FKEYS";
+            // Hold LWR and NUM together (see conditional_layers above).
+            // Home row: tap = F-key, hold = modifier (same CAGS home-row mods as the base layer).
+            // -----------------------------------------------------------------------------------------
+            // |  ESC | F13 | F14 | F15 | F16 |     |       |       |     | F1  | F2  | F3  | F4  |      |
+            // |  TAB | F17 | F18 | F19 | F20 |     |       |       |     | F5  | F6  | F7  | F8  |      |
+            // | SHFT | F21 | F22 | F23 | F24 |     |               |     | F9  | F10 | F11 | F12 |      |
+            //                    | GUI |     | SPC |               |     |     | ALT |
             bindings = <
-                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans
-                                     &trans &trans &trans               &trans &trans &trans       
+                &trans    &kp F13         &kp F14        &kp F15        &kp F16         &none   &none &none   &none   &kp F1          &kp F2         &kp F3         &kp F4          &none
+                &trans    &hm LCTRL F17   &hm LALT F18   &hm LGUI F19   &hm LSHFT F20   &none   &none &none   &none   &hm RSHFT F5    &hm RGUI F6    &hm RALT F7    &hm RCTRL F8    &none
+                &trans    &kp F21         &kp F22        &kp F23        &kp F24         &none                 &none   &kp F9          &kp F10        &kp F11        &kp F12         &none
+                                                         &trans         &trans          &trans                &trans  &trans          &trans
             >;
         };
 
