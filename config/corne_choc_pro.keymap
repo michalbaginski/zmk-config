@@ -81,7 +81,7 @@
         };
 
         lower_layer {
-            display-name = "NUMBER";
+            display-name = "NAV";
             // -----------------------------------------------------------------------------------------
             // |  ESC |     |     |     |     |       |        |       |     |     |     |     |     | BSPC |
             // |  TAB | CTL | ALT | GUI | SFT |       |        |       | LFT | DWN |  UP | RGT |     |      |
